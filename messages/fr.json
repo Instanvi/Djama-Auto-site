@@ -125,6 +125,17 @@
     "emailPlaceholder": "vous@email.com",
     "passwordPlaceholder": "Mot de passe"
   },
+  "WhyChoose": {
+    "title": "Pourquoi choisir Djama Auto ?",
+    "transparentTitle": "Prix transparents",
+    "transparentBody": "Estimation des coûts liés à l'importation.",
+    "supportTitle": "Accompagnement",
+    "supportBody": "Une équipe disponible pour vous conseiller.",
+    "logisticsTitle": "Logistique",
+    "logisticsBody": "Informations sur le transport et le dédouanement.",
+    "localTitle": "Présence locale",
+    "localBody": "Douala et Yaoundé."
+  },
   "Footer": {
     "blurb": "Djama Auto est le bureau véhicules de Djama Air Logistics. Douala et Yaoundé.",
     "doualaLabel": "Douala",
@@ -135,14 +146,15 @@
     "phone": "+237 677 12 96 00",
     "emailLabel": "Email",
     "email": "contact@djamaairlogistics.com",
+    "whatsapp": "WhatsApp",
     "logistics": "Djama Air Logistics",
     "rights": "© {year} Djama Auto"
   },
   "ContactBand": {
     "eyebrow": "Achat",
     "title": "Vous voulez une de ces voitures ?",
-    "body": "Laissez votre nom et téléphone. Ce formulaire ne passe pas de commande. Une personne de Djama vous rappelle.",
-    "button": "Laisser vos coordonnées"
+    "body": "Laissez votre nom et votre téléphone. Une personne de notre équipe vous rappellera pour discuter du véhicule.",
+    "button": "Être rappelé"
   },
   "NotFound": {
     "title": "Cette page n'est pas dans la salle d'exposition",

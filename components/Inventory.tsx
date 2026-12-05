@@ -27,8 +27,11 @@ export default function Inventory() {
   });
 
   return (
-    <section id="inventory" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-4 pb-16 sm:px-6">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <section id="inventory" className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-16 pb-16 sm:px-6">
+      {/* Decorative background */}
+      <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-accent/5 blur-3xl" />
+      
+      <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight text-ink">{t("title")}</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted">{t("subtitle")}</p>
@@ -36,7 +39,7 @@ export default function Inventory() {
         <p className="text-sm text-muted">{t("results", { count: visible.length })}</p>
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      <div className="relative z-10 mt-6 grid gap-3 sm:grid-cols-3">
         <label className="text-sm font-medium text-ink">
           {t("searchLabel")}
           <input
@@ -79,14 +82,14 @@ export default function Inventory() {
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-10 text-muted">{t("empty")}</p>
+        <p className="relative z-10 mt-10 text-muted">{t("empty")}</p>
       ) : (
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="relative z-10 mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((car) => (
             <li key={car.slug}>
               <Link
                 href={`/voitures/${car.slug}`}
-                className="group block overflow-hidden rounded-2xl border border-line bg-paper-raised"
+                className="group block overflow-hidden rounded-2xl border border-line bg-paper-raised transition-all hover:border-brand/20 hover:shadow-lg"
               >
                 <div className="relative aspect-[4/3]">
                   <Image

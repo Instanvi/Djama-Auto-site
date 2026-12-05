@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { rates } from "@/data/rates";
+import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
   const year = Number(rates.asOf.slice(0, 4));
+  const whatsappNumber = t("phone").replace(/\s/g, "").replace("+", "");
 
   return (
     <footer className="mt-auto border-t border-line">
@@ -31,18 +33,34 @@ export default async function Footer() {
           <p>
             <span className="text-muted">{t("phoneLabel")}</span>
             <br />
-            <a className="text-ink" href={`tel:${t("phone").replace(/\s/g, "")}`}>
+            <a className="text-ink hover:text-brand" href={`tel:${t("phone").replace(/\s/g, "")}`}>
               {t("phone")}
             </a>
           </p>
           <p>
             <span className="text-muted">{t("emailLabel")}</span>
             <br />
-            <a className="text-ink" href={`mailto:${t("email")}`}>
+            <a className="text-ink hover:text-brand" href={`mailto:${t("email")}`}>
               {t("email")}
             </a>
           </p>
-          <a className="inline-block text-brand" href="https://djamaairlogistics.com/" target="_blank" rel="noreferrer">
+          <p>
+            <a
+              className="inline-flex items-center gap-2 text-ink hover:text-brand"
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <WhatsappLogo weight="fill" className="h-5 w-5" />
+              {t("whatsapp")}
+            </a>
+          </p>
+          <a
+            className="inline-block font-semibold text-brand hover:text-brand-strong"
+            href="https://djamaairlogistics.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
             {t("logistics")}
           </a>
         </div>
