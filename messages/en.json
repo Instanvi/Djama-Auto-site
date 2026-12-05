@@ -1,0 +1,178 @@
+{
+  "Metadata": {
+    "title": "Djama Auto",
+    "description": "Browse cars with Djama Air Logistics and estimate the cost of landing one in Douala: vehicle, freight, duties, and clearing."
+  },
+  "Header": {
+    "inventory": "Inventory",
+    "how": "How it works",
+    "contact": "Contact",
+    "login": "Log in",
+    "logout": "Log out",
+    "greeting": "Hello, {name}",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "Hero": {
+    "eyebrow": "Djama Air Logistics",
+    "title": "The price of the car.",
+    "titleEm": "And the cost of having it in Douala.",
+    "subtitle": "Choose a vehicle. The price on the card is the car itself. Then calculate an estimate of freight, duties, and clearing.",
+    "searchLabel": "Search the fleet",
+    "searchPlaceholder": "Make, model, or year",
+    "allMakes": "All makes",
+    "demoNote": "Demonstration fleet. Photos and prices can be swapped without changing the layout."
+  },
+  "How": {
+    "eyebrow": "Three steps",
+    "title": "From the listing to a call back",
+    "step1Title": "Choose",
+    "step1Body": "Filter by make or model, or search the fleet.",
+    "step2Title": "Calculate",
+    "step2Body": "Open a full estimate, from the ship to clearing in Douala.",
+    "step3Title": "Be called back",
+    "step3Body": "Leave your number. A Djama adviser comes back to you about the car."
+  },
+  "Inventory": {
+    "title": "Cars in the fleet",
+    "subtitle": "The figure on each card is the vehicle price, not the cost of taking delivery.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search",
+    "make": "Make",
+    "model": "Model",
+    "all": "All",
+    "empty": "No car matches that search.",
+    "priceLabel": "Vehicle price",
+    "view": "View car",
+    "results": "{count, plural, one {# car} other {# cars}}"
+  },
+  "Detail": {
+    "back": "Back to the fleet",
+    "priceLabel": "Vehicle price",
+    "priceHint": "This is the car. Duties, freight, and clearing are separate.",
+    "calculate": "Calculate total cost",
+    "contact": "Ask about this car",
+    "gallery": "More photos",
+    "demoNote": "Sample listing. Specs, price, and photos come from the fleet file."
+  },
+  "Specs": {
+    "year": "Year",
+    "engine": "Engine",
+    "transmission": "Transmission",
+    "fuel": "Fuel",
+    "mileage": "Mileage",
+    "condition": "Condition",
+    "fiscalHp": "Fiscal horsepower",
+    "fiscalUnit": "CV",
+    "automatic": "Automatic",
+    "manual": "Manual",
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "hybrid": "Hybrid",
+    "used": "Used"
+  },
+  "Sheet": {
+    "kicker": "Import cost estimate",
+    "title": "Total cost estimate",
+    "engine": "Engine",
+    "rate": "Rate",
+    "date": "Date",
+    "levy": "Tax / fee",
+    "rateCol": "Rate",
+    "amount": "Amount (FCFA)",
+    "total": "Estimated total",
+    "close": "Close",
+    "flat": "Flat",
+    "none": "—",
+    "watermark": "ESTIMATE",
+    "disclaimer": "ESTIMATE ONLY. Not a customs assessment, not a GUCE or CAMCIS liquidation, and not a receipt. The taxable value is set at inspection on arrival. Rates and the exchange figure are illustrative, as of the date above. Customs sets the final amount."
+  },
+  "Lines": {
+    "vehicle": "Vehicle price",
+    "freight": "Sea freight to Douala",
+    "duty": "Customs duty",
+    "excise": "Excise duty",
+    "exciseCentimes": "Additional centimes on excise",
+    "vat": "VAT",
+    "verification": "Import verification tax",
+    "port": "Port charges (Douala)",
+    "transit": "Djama transit fee"
+  },
+  "Contact": {
+    "title": "Ask Djama about this car",
+    "generalTitle": "Talk to Djama",
+    "name": "Name",
+    "phone": "Phone",
+    "car": "Car",
+    "general": "General enquiry",
+    "message": "Message",
+    "submit": "Send",
+    "successTitle": "Request noted",
+    "successBody": "A Djama adviser will call you back about this car.",
+    "close": "Close",
+    "namePlaceholder": "Your name",
+    "phonePlaceholder": "Phone number",
+    "messagePlaceholder": "When should we call, and from which city?"
+  },
+  "Login": {
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Continue",
+    "hint": "Demonstration only. Any email and password signs you in on this device. Nothing is sent to a server.",
+    "close": "Close",
+    "emailPlaceholder": "you@email.com",
+    "passwordPlaceholder": "Password"
+  },
+  "Footer": {
+    "blurb": "Djama Auto is the vehicle desk of Djama Air Logistics. Douala and Yaoundé.",
+    "doualaLabel": "Douala",
+    "douala": "Terminus Saint Michel, opposite the airport pharmacy",
+    "yaoundeLabel": "Yaoundé",
+    "yaounde": "Chapelle Emombo",
+    "phoneLabel": "Phone",
+    "phone": "+237 677 12 96 00",
+    "emailLabel": "Email",
+    "email": "contact@djamaairlogistics.com",
+    "logistics": "Djama Air Logistics",
+    "rights": "© {year} Djama Air Logistics. Demonstration showroom."
+  },
+  "ContactBand": {
+    "eyebrow": "Buying",
+    "title": "Want one of these cars?",
+    "body": "Leave your name and phone. This form does not place an order. A person from Djama calls you back.",
+    "button": "Leave your details"
+  },
+  "NotFound": {
+    "title": "That page is not in the showroom",
+    "body": "The car or the address does not match anything in this demo.",
+    "back": "Back to the fleet"
+  },
+  "Cars": {
+    "toyota-land-cruiser-prado-2022": {
+      "blurb": "A diesel Prado with room for seven. The larger engine is the one listing in this fleet that carries excise."
+    },
+    "toyota-hilux-2023": {
+      "blurb": "A work pickup with a manual gearbox, sized for city use and the road out of Douala."
+    },
+    "mercedes-benz-c-class-2023": {
+      "blurb": "A 2023 C-Class. The card shows the car. The estimate adds freight and clearing on top."
+    },
+    "hyundai-tucson-2024": {
+      "blurb": "A recent Tucson with low mileage, the everyday choice in this fleet."
+    },
+    "toyota-rav4-2021": {
+      "blurb": "A hybrid RAV4. Still under the excise threshold for its age and engine size."
+    },
+    "nissan-x-trail-2024": {
+      "blurb": "A petrol X-Trail, light on kilometres, aimed at family use."
+    },
+    "kia-sportage-2023": {
+      "blurb": "A Sportage in the same size class as the Tucson, with a different cabin."
+    },
+    "lexus-rx-2022": {
+      "blurb": "A hybrid RX. The vehicle price is the highest here; the sheet shows what landing it adds."
+    }
+  }
+}

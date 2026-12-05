@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+  Showroom palette. Change colors here only.
+  Brand green and accent red follow the Djama mark.
+  The cost sheet is the only dark surface.
+*/
+:root {
+  --paper: #f6f4f1;
+  --paper-raised: #fffcf8;
+  --ink: #1a1a1a;
+  --muted: #5e5954;
+  --line: #e3ddd4;
+  --brand: #17843a;
+  --brand-strong: #0f5c28;
+  --brand-soft: #e7f5eb;
+  --accent: #d0121a;
+  --accent-strong: #a50e14;
+  --sheet: #121418;
+  --sheet-raised: #1c2028;
+  --sheet-line: #2c3340;
+  --sheet-label: #8fd4a8;
+  --sheet-muted: #b7b1a8;
+  --sheet-watermark: rgba(255, 255, 255, 0.06);
+  --on-accent: #ffffff;
+  --on-brand: #ffffff;
+  --logo-ground: #000000;
+  --scrim: rgba(26, 26, 26, 0.55);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-sheet: var(--sheet);
+  --color-sheet-raised: var(--sheet-raised);
+  --color-sheet-line: var(--sheet-line);
+  --color-sheet-label: var(--sheet-label);
+  --color-sheet-muted: var(--sheet-muted);
+  --color-on-accent: var(--on-accent);
+  --color-on-brand: var(--on-brand);
+  --color-logo-ground: var(--logo-ground);
+  --color-scrim: var(--scrim);
+  --font-sans: var(--font-geist-sans), "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.sheet-watermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--sheet-watermark);
+  transform: rotate(-24deg);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}

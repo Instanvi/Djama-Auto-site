@@ -1,0 +1,178 @@
+{
+  "Metadata": {
+    "title": "Djama Auto",
+    "description": "Parcourez les voitures avec Djama Air Logistics et estimez le coût de livraison à Douala : véhicule, fret, droits et dédouanement."
+  },
+  "Header": {
+    "inventory": "Inventaire",
+    "how": "Comment ça marche",
+    "contact": "Contact",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "greeting": "Bonjour, {name}",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "language": "Langue"
+  },
+  "Hero": {
+    "eyebrow": "Djama Air Logistics",
+    "title": "Le prix de la voiture.",
+    "titleEm": "Et le coût pour l'avoir à Douala.",
+    "subtitle": "Choisissez un véhicule. Le prix sur la carte est celui de la voiture seule. Ensuite, calculez une estimation du fret, des droits et du dédouanement.",
+    "searchLabel": "Rechercher dans la flotte",
+    "searchPlaceholder": "Marque, modèle ou année",
+    "allMakes": "Toutes les marques",
+    "demoNote": "Flotte de démonstration. Les photos et les prix peuvent être modifiés sans changer la mise en page."
+  },
+  "How": {
+    "eyebrow": "Trois étapes",
+    "title": "De l'annonce au rappel",
+    "step1Title": "Choisir",
+    "step1Body": "Filtrez par marque ou modèle, ou recherchez dans la flotte.",
+    "step2Title": "Calculer",
+    "step2Body": "Ouvrez une estimation complète, du navire au dédouanement à Douala.",
+    "step3Title": "Être rappelé",
+    "step3Body": "Laissez votre numéro. Un conseiller Djama vous rappelle au sujet de la voiture."
+  },
+  "Inventory": {
+    "title": "Voitures de la flotte",
+    "subtitle": "Le chiffre sur chaque carte est le prix du véhicule, pas le coût de livraison.",
+    "searchLabel": "Rechercher",
+    "searchPlaceholder": "Rechercher",
+    "make": "Marque",
+    "model": "Modèle",
+    "all": "Tous",
+    "empty": "Aucune voiture ne correspond à cette recherche.",
+    "priceLabel": "Prix du véhicule",
+    "view": "Voir la voiture",
+    "results": "{count, plural, one {# voiture} other {# voitures}}"
+  },
+  "Detail": {
+    "back": "Retour à la flotte",
+    "priceLabel": "Prix du véhicule",
+    "priceHint": "C'est le prix de la voiture. Les droits, le fret et le dédouanement sont séparés.",
+    "calculate": "Calculer le coût total",
+    "contact": "Demander des infos sur cette voiture",
+    "gallery": "Plus de photos",
+    "demoNote": "Annonce exemple. Les specs, le prix et les photos proviennent du fichier de la flotte."
+  },
+  "Specs": {
+    "year": "Année",
+    "engine": "Moteur",
+    "transmission": "Transmission",
+    "fuel": "Carburant",
+    "mileage": "Kilométrage",
+    "condition": "État",
+    "fiscalHp": "Puissance fiscale",
+    "fiscalUnit": "CV",
+    "automatic": "Automatique",
+    "manual": "Manuelle",
+    "petrol": "Essence",
+    "diesel": "Diesel",
+    "hybrid": "Hybride",
+    "used": "Occasion"
+  },
+  "Sheet": {
+    "kicker": "Estimation du coût d'importation",
+    "title": "Estimation du coût total",
+    "engine": "Moteur",
+    "rate": "Taux",
+    "date": "Date",
+    "levy": "Taxe / frais",
+    "rateCol": "Taux",
+    "amount": "Montant (FCFA)",
+    "total": "Total estimé",
+    "close": "Fermer",
+    "flat": "Fixe",
+    "none": "—",
+    "watermark": "ESTIMATION",
+    "disclaimer": "ESTIMATION SEULEMENT. Ce n'est pas une évaluation douanière, ni une liquidation GUCE ou CAMCIS, ni un reçu. La valeur imposable est fixée lors de l'inspection à l'arrivée. Les taux et le chiffre du taux de change sont indicatifs, à la date ci-dessus. La douane fixe le montant final."
+  },
+  "Lines": {
+    "vehicle": "Prix du véhicule",
+    "freight": "Fret maritime vers Douala",
+    "duty": "Droit de douane",
+    "excise": "Droit d'accise",
+    "exciseCentimes": "Centimes additionnels sur l'accise",
+    "vat": "TVA",
+    "verification": "Taxe de vérification à l'importation",
+    "port": "Frais portuaires (Douala)",
+    "transit": "Frais de transit Djama"
+  },
+  "Contact": {
+    "title": "Demander à Djama au sujet de cette voiture",
+    "generalTitle": "Parler à Djama",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "car": "Voiture",
+    "general": "Demande générale",
+    "message": "Message",
+    "submit": "Envoyer",
+    "successTitle": "Demande enregistrée",
+    "successBody": "Un conseiller Djama vous rappellera au sujet de cette voiture.",
+    "close": "Fermer",
+    "namePlaceholder": "Votre nom",
+    "phonePlaceholder": "Numéro de téléphone",
+    "messagePlaceholder": "Quand devons-nous appeler, et de quelle ville ?"
+  },
+  "Login": {
+    "title": "Se connecter",
+    "email": "Email",
+    "password": "Mot de passe",
+    "submit": "Continuer",
+    "hint": "Démonstration uniquement. N'importe quel email et mot de passe vous connecte sur cet appareil. Rien n'est envoyé à un serveur.",
+    "close": "Fermer",
+    "emailPlaceholder": "vous@email.com",
+    "passwordPlaceholder": "Mot de passe"
+  },
+  "Footer": {
+    "blurb": "Djama Auto est le bureau véhicules de Djama Air Logistics. Douala et Yaoundé.",
+    "doualaLabel": "Douala",
+    "douala": "Terminus Saint Michel, en face de la pharmacie de l'aéroport",
+    "yaoundeLabel": "Yaoundé",
+    "yaounde": "Chapelle Emombo",
+    "phoneLabel": "Téléphone",
+    "phone": "+237 677 12 96 00",
+    "emailLabel": "Email",
+    "email": "contact@djamaairlogistics.com",
+    "logistics": "Djama Air Logistics",
+    "rights": "© {year} Djama Air Logistics. Salle d'exposition de démonstration."
+  },
+  "ContactBand": {
+    "eyebrow": "Achat",
+    "title": "Vous voulez une de ces voitures ?",
+    "body": "Laissez votre nom et téléphone. Ce formulaire ne passe pas de commande. Une personne de Djama vous rappelle.",
+    "button": "Laisser vos coordonnées"
+  },
+  "NotFound": {
+    "title": "Cette page n'est pas dans la salle d'exposition",
+    "body": "La voiture ou l'adresse ne correspond à rien dans cette démo.",
+    "back": "Retour à la flotte"
+  },
+  "Cars": {
+    "toyota-land-cruiser-prado-2022": {
+      "blurb": "Un Prado diesel avec de la place pour sept. Le plus gros moteur est celui de cette flotte qui supporte l'accise."
+    },
+    "toyota-hilux-2023": {
+      "blurb": "Un pick-up de travail avec une boîte manuelle, dimensionné pour la ville et la route hors de Douala."
+    },
+    "mercedes-benz-c-class-2023": {
+      "blurb": "Une Classe C de 2023. La carte montre la voiture. L'estimation ajoute le fret et le dédouanement."
+    },
+    "hyundai-tucson-2024": {
+      "blurb": "Un Tucson récent avec peu de kilométrage, le choix quotidien de cette flotte."
+    },
+    "toyota-rav4-2021": {
+      "blurb": "Un RAV4 hybride. Toujours en dessous du seuil d'accise pour son âge et la taille de son moteur."
+    },
+    "nissan-x-trail-2024": {
+      "blurb": "Un X-Trail essence, léger en kilomètres, destiné à un usage familial."
+    },
+    "kia-sportage-2023": {
+      "blurb": "Un Sportage dans la même catégorie de taille que le Tucson, avec un habitacle différent."
+    },
+    "lexus-rx-2022": {
+      "blurb": "Un RX hybride. Le prix du véhicule est le plus élevé ici ; la fiche montre ce que l'importation ajoute."
+    }
+  }
+}
