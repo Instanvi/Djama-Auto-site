@@ -15,27 +15,27 @@
     "language": "Language"
   },
   "Hero": {
-    "eyebrow": "Djama Air Logistics",
-    "title": "The price of the car.",
-    "titleEm": "And the cost of having it in Douala.",
-    "subtitle": "Choose a vehicle. The price on the card is the car itself. Then calculate an estimate of freight, duties, and clearing.",
+    "eyebrow": "Djama Auto",
+    "title": "The real price of a car.",
+    "titleEm": "Delivered to Douala.",
+    "subtitle": "Find the vehicle price and estimate all costs related to its import: freight, customs duties, and clearance.",
     "searchLabel": "Search the fleet",
     "searchPlaceholder": "Make, model, or year",
     "allMakes": "All makes",
     "demoNote": "Demonstration fleet. Photos and prices can be swapped without changing the layout."
   },
   "How": {
-    "eyebrow": "Three steps",
-    "title": "From the listing to a call back",
+    "eyebrow": "Three simple steps",
+    "title": "From choosing to importing your car",
     "step1Title": "Choose",
-    "step1Body": "Filter by make or model, or search the fleet.",
+    "step1Body": "Find your vehicle in our fleet inventory.",
     "step2Title": "Calculate",
-    "step2Body": "Open a full estimate, from the ship to clearing in Douala.",
-    "step3Title": "Be called back",
-    "step3Body": "Leave your number. A Djama adviser comes back to you about the car."
+    "step2Body": "Get a complete cost estimate from freight to clearing in Douala.",
+    "step3Title": "Request a callback",
+    "step3Body": "Leave your number. A Djama adviser will call you back about the car."
   },
   "Inventory": {
-    "title": "Cars in the fleet",
+    "title": "Explore our vehicles",
     "subtitle": "The figure on each card is the vehicle price, not the cost of taking delivery.",
     "searchLabel": "Search",
     "searchPlaceholder": "Search",

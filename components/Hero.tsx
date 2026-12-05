@@ -24,7 +24,7 @@ export default function Hero() {
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-logo-ground/80 via-logo-ground/55 to-logo-ground/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-brand/60 to-transparent" />
       <div className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-end px-4 py-16 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sheet-label">{t("eyebrow")}</p>
         <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">

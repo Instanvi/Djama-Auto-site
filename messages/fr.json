@@ -15,27 +15,27 @@
     "language": "Langue"
   },
   "Hero": {
-    "eyebrow": "Djama Air Logistics",
-    "title": "Le prix de la voiture.",
-    "titleEm": "Et le coût pour l'avoir à Douala.",
-    "subtitle": "Choisissez un véhicule. Le prix sur la carte est celui de la voiture seule. Ensuite, calculez une estimation du fret, des droits et du dédouanement.",
+    "eyebrow": "Djama Auto",
+    "title": "Le vrai prix d'une voiture.",
+    "titleEm": "Livrée à Douala.",
+    "subtitle": "Découvrez le prix du véhicule et estimez tous les frais liés à son importation : fret, droits de douane et dédouanement.",
     "searchLabel": "Rechercher dans la flotte",
     "searchPlaceholder": "Marque, modèle ou année",
     "allMakes": "Toutes les marques",
     "demoNote": "Flotte de démonstration. Les photos et les prix peuvent être modifiés sans changer la mise en page."
   },
   "How": {
-    "eyebrow": "Trois étapes",
-    "title": "De l'annonce au rappel",
+    "eyebrow": "Trois étapes simples",
+    "title": "Du choix à l'importation de votre voiture",
     "step1Title": "Choisir",
-    "step1Body": "Filtrez par marque ou modèle, ou recherchez dans la flotte.",
+    "step1Body": "Trouvez votre véhicule dans notre inventaire.",
     "step2Title": "Calculer",
-    "step2Body": "Ouvrez une estimation complète, du navire au dédouanement à Douala.",
-    "step3Title": "Être rappelé",
-    "step3Body": "Laissez votre numéro. Un conseiller Djama vous rappelle au sujet de la voiture."
+    "step2Body": "Obtenez une estimation complète du coût, du fret au dédouanement à Douala.",
+    "step3Title": "Demander un rappel",
+    "step3Body": "Laissez votre numéro. Un conseiller Djama vous rappellera au sujet de la voiture."
   },
   "Inventory": {
-    "title": "Voitures de la flotte",
+    "title": "Explorez nos véhicules",
     "subtitle": "Le chiffre sur chaque carte est le prix du véhicule, pas le coût de livraison.",
     "searchLabel": "Rechercher",
     "searchPlaceholder": "Rechercher",
