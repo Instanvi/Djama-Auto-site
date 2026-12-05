@@ -5,6 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { localeLabels, routing } from "@/i18n/routing";
+import "flag-icons/css/flag-icons.min.css";
+
+const localeFlags: Record<string, string> = {
+  en: "us",
+  fr: "fr",
+};
 
 export default function LocaleSwitch() {
   const t = useTranslations("Header");
@@ -32,9 +38,10 @@ export default function LocaleSwitch() {
         aria-expanded={open}
         aria-label={t("language")}
         onClick={() => setOpen((value) => !value)}
-        className="rounded-full border border-line bg-paper-raised px-3 py-1.5 text-xs font-semibold tracking-wide text-ink"
+        className="flex items-center gap-2 rounded-full border border-line bg-paper-raised px-3 py-1.5 text-xs font-semibold tracking-wide text-ink"
       >
-        {(localeLabels[locale] ?? locale).slice(0, 2).toUpperCase()}
+        <span className={`fi fi-${localeFlags[locale] ?? "us"}`}></span>
+        <span>{(localeLabels[locale] ?? locale).slice(0, 2).toUpperCase()}</span>
       </button>
       {open && (
         <>
@@ -50,11 +57,12 @@ export default function LocaleSwitch() {
                   role="option"
                   aria-selected={code === locale}
                   onClick={() => switchLocale(code)}
-                  className={`block w-full px-3 py-2 text-left text-sm ${
+                  className={`flex items-center gap-2 w-full px-3 py-2 text-left text-sm ${
                     code === locale ? "bg-brand-soft text-brand-strong" : "text-ink"
                   }`}
                 >
-                  {localeLabels[code] ?? code}
+                  <span className={`fi fi-${localeFlags[code] ?? "us"}`}></span>
+                  <span>{localeLabels[code] ?? code}</span>
                 </button>
               </li>
             ))}
