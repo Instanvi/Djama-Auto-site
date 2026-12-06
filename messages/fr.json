@@ -16,8 +16,8 @@
   },
   "Hero": {
     "eyebrow": "Djama Auto",
-    "title": "Le vrai prix d'une voiture.",
-    "titleEm": "Livrée à Douala.",
+    "title": "Le vrai prix.",
+    "titleEm": "Livré à Douala.",
     "subtitle": "Découvrez le prix du véhicule et estimez tous les frais liés à son importation : fret, droits de douane et dédouanement.",
     "searchLabel": "Rechercher dans la flotte",
     "searchPlaceholder": "Marque, modèle ou année",

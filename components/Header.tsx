@@ -16,7 +16,7 @@ const links = [
 
 export default function Header() {
   const t = useTranslations("Header");
-  const { user, ready, openLogin, logout } = useSession();
+  const { user, ready, logout } = useSession();
   const [open, setOpen] = useState(false);
 
   return (
@@ -56,13 +56,12 @@ export default function Header() {
               </button>
             </>
           ) : (
-            <button
-              type="button"
-              onClick={openLogin}
-              className="rounded-full border border-ink px-4 py-2 text-sm font-medium text-ink"
+            <Link
+              href="/login"
+              className="rounded-full border border-ink px-4 py-2 text-sm font-medium text-ink hover:bg-brand hover:text-on-brand hover:border-brand transition-colors"
             >
               {t("login")}
-            </button>
+            </Link>
           )}
         </div>
 
@@ -120,13 +119,13 @@ export default function Header() {
                   {t("logout")}
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={openLogin}
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
                   className="text-left text-base font-medium text-ink transition-colors hover:text-accent py-1"
                 >
                   {t("login")}
-                </button>
+                </Link>
               )}
             </nav>
           </div>

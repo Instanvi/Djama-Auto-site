@@ -1,18 +1,19 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
 
-const STORAGE_KEY = "djama-auto-session";
+const STORAGE_KEY = "djama_session";
 
-type User = { name: string; email: string };
+type User = { 
+  email: string;
+  name: string;
+  role: 'admin' | 'user';
+};
 
 type SessionValue = {
   user: User | null;
   ready: boolean;
-  loginOpen: boolean;
-  openLogin: () => void;
-  closeLogin: () => void;
-  login: (email: string, password: string) => void;
   logout: () => void;
 };
 
@@ -25,42 +26,68 @@ function nameFromEmail(email: string): string {
   return words.replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
+function loadSession(): User | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    
+    const session = JSON.parse(raw);
+    
+    // Check if session has expired
+    if (session.expiresAt && Date.now() > session.expiresAt) {
+      localStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
+    
+    // Session is valid
+    return {
+      email: session.email,
+      name: nameFromEmail(session.email),
+      role: session.role || 'user'
+    };
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
+}
+
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
+  // Load session on mount and whenever pathname changes (navigation)
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setUser(JSON.parse(raw) as User);
-    } catch {
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    const session = loadSession();
+    setUser(session);
     setReady(true);
+  }, [pathname]);
+
+  // Also listen for storage events (for cross-tab synchronization)
+  useEffect(() => {
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        const session = loadSession();
+        setUser(session);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   const value = useMemo<SessionValue>(
     () => ({
       user,
       ready,
-      loginOpen,
-      openLogin: () => setLoginOpen(true),
-      closeLogin: () => setLoginOpen(false),
-      login: (email: string, password: string) => {
-        const trimmed = email.trim();
-        if (!trimmed || !password) return;
-        const next = { email: trimmed, name: nameFromEmail(trimmed) };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        setUser(next);
-        setLoginOpen(false);
-      },
       logout: () => {
         localStorage.removeItem(STORAGE_KEY);
         setUser(null);
+        router.push('/');
       },
     }),
-    [user, ready, loginOpen],
+    [user, ready, router],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

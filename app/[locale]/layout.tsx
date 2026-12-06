@@ -7,7 +7,6 @@ import { routing } from "@/i18n/routing";
 import { SessionProvider } from "@/lib/session";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import LoginModal from "@/components/LoginModal";
 import "../globals.css";
 
 const geist = Geist({
@@ -46,7 +45,6 @@ export default async function LocaleLayout({ children, params }: Props) {
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
-            <LoginModal />
           </SessionProvider>
         </NextIntlClientProvider>
       </body>

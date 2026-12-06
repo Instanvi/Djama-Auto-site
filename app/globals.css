@@ -1,6 +1,25 @@
 @import "tailwindcss";
 
 /*
+  Proxima Nova font faces
+*/
+@font-face {
+  font-family: 'Proxima Nova';
+  src: url('/fonts/proxima-nova/proximanova_regular.ttf') format('truetype');
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proxima Nova';
+  src: url('/fonts/proxima-nova/proximanova_bold.otf') format('opentype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
   Showroom palette. Change colors here only.
   Brand green and accent red follow the Djama mark.
   The cost sheet is the only dark surface.
@@ -48,7 +67,7 @@
   --color-on-brand: var(--on-brand);
   --color-logo-ground: var(--logo-ground);
   --color-scrim: var(--scrim);
-  --font-sans: var(--font-geist-sans), "Segoe UI", sans-serif;
+  --font-sans: 'Proxima Nova', var(--font-geist-sans), "Segoe UI", sans-serif;
 }
 
 body {
