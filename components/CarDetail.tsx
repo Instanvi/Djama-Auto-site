@@ -21,12 +21,27 @@ export default function CarDetail({ car }: { car: Car }) {
   const rows = [
     [specs("year"), String(car.year)],
     [specs("engine"), formatEngine(car.engineCc, locale)],
-    [specs("transmission"), specs(car.transmission)],
-    [specs("fuel"), specs(car.fuel)],
+    [specs("transmission"), specs(normalizeValue(car.transmission))],
+    [specs("fuel"), specs(normalizeValue(car.fuel))],
     [specs("mileage"), formatKm(car.mileageKm, locale)],
-    [specs("condition"), specs(car.condition)],
+    [specs("condition"), specs(normalizeValue(car.condition))],
     [specs("fiscalHp"), `${car.fiscalHp} ${specs("fiscalUnit")}`],
   ] as const;
+
+  // Normalize French/capitalized values to lowercase for translation keys
+  function normalizeValue(value: string): string {
+    const normalized = value.toLowerCase();
+    // Map French values to English keys
+    const mapping: Record<string, string> = {
+      'automatique': 'automatic',
+      'manuelle': 'manual',
+      'essence': 'petrol',
+      'diesel': 'diesel',
+      'hybride': 'hybrid',
+      'occasion': 'used',
+    };
+    return mapping[normalized] || normalized;
+  }
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -62,7 +77,11 @@ export default function CarDetail({ car }: { car: Car }) {
               ))}
             </div>
           )}
-          <p className="mt-6 max-w-xl text-base leading-7 text-muted">{blurbs(`${car.slug}.blurb`)}</p>
+          <p className="mt-6 max-w-xl text-base leading-7 text-muted">
+            {blurbs.has(`${car.slug}.blurb`)
+              ? blurbs(`${car.slug}.blurb`)
+              : `${car.year} ${car.make} ${car.model} with ${formatKm(car.mileageKm, locale)} on the odometer. ${specs(normalizeValue(car.transmission))} transmission, ${specs(normalizeValue(car.fuel))} engine.`}
+          </p>
           <p className="mt-3 text-xs text-muted">{t("demoNote")}</p>
         </div>
 

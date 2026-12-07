@@ -1,17 +1,48 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { cars } from "@/data/cars";
+import { cars as mockedCars } from "@/data/cars";
 import { formatFcfa } from "@/lib/format";
 import { useFleetFilters } from "@/lib/useFleetFilters";
 import { Link } from "@/i18n/navigation";
+import type { Car } from "@/data/cars";
+
+// Admin listing type with status
+interface AdminListing extends Car {
+  id: number;
+  status: 'published' | 'draft';
+}
 
 export default function Inventory() {
   const t = useTranslations("Inventory");
   const specs = useTranslations("Specs");
   const locale = useLocale();
   const { make, model, q, setFilters } = useFleetFilters();
+  const [cars, setCars] = useState<Car[]>(mockedCars);
+
+  // Load listings from localStorage on mount
+  useEffect(() => {
+    try {
+      const savedListings = localStorage.getItem('djama_listings');
+      if (savedListings) {
+        const listings: AdminListing[] = JSON.parse(savedListings);
+        // Only show published listings on the public site
+        const publishedCars = listings
+          .filter(listing => listing.status === 'published')
+          .map(({ id, status, ...car }) => car); // Remove admin fields
+        
+        if (publishedCars.length > 0) {
+          setCars(publishedCars);
+        }
+      }
+    } catch (error) {
+      console.error('Error loading listings from localStorage:', error);
+      // Fallback to mocked data if error
+      setCars(mockedCars);
+    }
+  }, []);
 
   const makes = [...new Set(cars.map((car) => car.make))];
   const models = [
@@ -25,6 +56,21 @@ export default function Inventory() {
     const haystack = `${car.make} ${car.model} ${car.year}`.toLowerCase();
     return haystack.includes(q.trim().toLowerCase());
   });
+
+  // Normalize French/capitalized values to lowercase for translation keys
+  function normalizeValue(value: string): string {
+    const normalized = value.toLowerCase();
+    // Map French values to English keys
+    const mapping: Record<string, string> = {
+      'automatique': 'automatic',
+      'manuelle': 'manual',
+      'essence': 'petrol',
+      'diesel': 'diesel',
+      'hybride': 'hybrid',
+      'occasion': 'used',
+    };
+    return mapping[normalized] || normalized;
+  }
 
   return (
     <section id="inventory" className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-16 pb-16 sm:px-6">
@@ -102,7 +148,7 @@ export default function Inventory() {
                 </div>
                 <div className="p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-                    {car.year} · {specs(car.transmission)}
+                    {car.year} · {specs(normalizeValue(car.transmission))}
                   </p>
                   <h3 className="mt-1 text-lg font-semibold text-ink">
                     {car.make} {car.model}

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { cars, getCar } from "@/data/cars";
 import { routing } from "@/i18n/routing";
-import CarDetail from "@/components/CarDetail";
+import CarDetailClient from "@/components/CarDetailClient";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CarPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const car = getCar(slug);
-  if (!car) notFound();
-  return <CarDetail car={car} />;
+  
+  // Try to get car from static data for initial render
+  const staticCar = getCar(slug);
+  
+  return <CarDetailClient slug={slug} initialCar={staticCar} />;
 }

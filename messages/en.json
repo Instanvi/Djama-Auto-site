@@ -70,7 +70,13 @@
     "petrol": "Petrol",
     "diesel": "Diesel",
     "hybrid": "Hybrid",
-    "used": "Used"
+    "used": "Used",
+    "Automatique": "Automatic",
+    "Manuelle": "Manual",
+    "Essence": "Petrol",
+    "Diesel": "Diesel",
+    "Hybride": "Hybrid",
+    "Occasion": "Used"
   },
   "Sheet": {
     "kicker": "Import cost estimate",

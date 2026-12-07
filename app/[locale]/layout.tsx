@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { SessionProvider } from "@/lib/session";
@@ -23,14 +23,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Metadata" });
-  return {
-    title: t("title"),
-    description: t("description"),
-  };
-}
+// Use static metadata instead to avoid blocking
+export const metadata: Metadata = {
+  title: "Djama Auto - Véhicules d'occasion de qualité",
+  description: "Découvrez notre sélection de véhicules d'occasion importés du Japon",
+};
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;

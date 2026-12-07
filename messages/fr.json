@@ -70,7 +70,13 @@
     "petrol": "Essence",
     "diesel": "Diesel",
     "hybrid": "Hybride",
-    "used": "Occasion"
+    "used": "Occasion",
+    "Automatique": "Automatique",
+    "Manuelle": "Manuelle",
+    "Essence": "Essence",
+    "Diesel": "Diesel",
+    "Hybride": "Hybride",
+    "Occasion": "Occasion"
   },
   "Sheet": {
     "kicker": "Estimation du coût d'importation",

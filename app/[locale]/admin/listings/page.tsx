@@ -5,81 +5,45 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Plus, MagnifyingGlass, PencilSimple, Trash, Eye, EyeSlash, SignOut } from '@phosphor-icons/react/dist/ssr';
 import AddListingModal from '@/components/AddListingModal';
+import type { Car } from '@/data/cars';
+import { cars as mockedCars } from '@/data/cars';
 
-// Define the listing type
-interface ListingData {
+// Admin listing type extends Car with admin-specific fields
+export interface AdminListing extends Car {
   id: number;
-  image: string;
-  make: string;
-  model: string;
-  year: number;
-  price: number;
-  mileage: number;
-  transmission: string;
-  fuel: string;
   status: 'published' | 'draft';
 }
 
-// Mock data for demonstration
-const mockListings: ListingData[] = [
-  {
-    id: 1,
-    image: '/vehicles/lexus-rx-2022.jpg',
-    make: 'Lexus',
-    model: 'RX 2022',
-    year: 2022,
-    price: 28500000,
-    mileage: 39000,
-    transmission: 'Automatique',
-    fuel: 'Hybride',
-    status: 'published'
-  },
-  {
-    id: 2,
-    image: '/vehicles/mercedes-gle-2021.jpg',
-    make: 'Mercedes-Benz',
-    model: 'GLE 350d',
-    year: 2021,
-    price: 32000000,
-    mileage: 45000,
-    transmission: 'Automatique',
-    fuel: 'Diesel',
-    status: 'published'
-  },
-  {
-    id: 3,
-    image: '/vehicles/toyota-land-cruiser-2023.jpg',
-    make: 'Toyota',
-    model: 'Land Cruiser V8',
-    year: 2023,
-    price: 45000000,
-    mileage: 12000,
-    transmission: 'Automatique',
-    fuel: 'Essence',
-    status: 'draft'
-  },
-  {
-    id: 4,
-    image: '/vehicles/range-rover-2022.jpg',
-    make: 'Land Rover',
-    model: 'Range Rover Sport',
-    year: 2022,
-    price: 38500000,
-    mileage: 28000,
-    transmission: 'Automatique',
-    fuel: 'Diesel',
-    status: 'published'
-  }
-];
+// Convert mocked cars to admin listings with IDs and status
+const mockListings: AdminListing[] = mockedCars.map((car, index) => ({
+  ...car,
+  id: index + 1,
+  status: 'published' as const,
+}));
 
 export default function AdminListingsPage() {
   const router = useRouter();
-  const [listings, setListings] = useState<ListingData[]>(mockListings);
+  const [listings, setListings] = useState<AdminListing[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingListing, setEditingListing] = useState<ListingData | null>(null);
+  const [editingListing, setEditingListing] = useState<AdminListing | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  // Merge mocked listings with localStorage listings
+  const mergeListings = (localStorageListings: AdminListing[]) => {
+    const merged = [...mockListings];
+    const maxId = Math.max(...mockListings.map(l => l.id), 0);
+    
+    // Add localStorage listings with new IDs
+    localStorageListings.forEach((listing, index) => {
+      if (!merged.find(l => l.slug === listing.slug)) {
+        merged.push({ ...listing, id: maxId + index + 1 });
+      }
+    });
+    
+    return merged;
+  };
 
   // Check authentication and load listings from localStorage
   useEffect(() => {
@@ -109,10 +73,13 @@ export default function AdminListingsPage() {
 
         setIsAuthenticated(true);
         
-        // Load listings from localStorage
+        // Load listings from localStorage and merge with mocked data
         const savedListings = localStorage.getItem('djama_listings');
         if (savedListings) {
-          setListings(JSON.parse(savedListings));
+          const parsed = JSON.parse(savedListings);
+          setListings(mergeListings(parsed));
+        } else {
+          setListings(mockListings);
         }
       } catch (error) {
         console.error('Auth error:', error);
@@ -147,7 +114,7 @@ export default function AdminListingsPage() {
     }
   };
 
-  const handleEdit = (listing: ListingData) => {
+  const handleEdit = (listing: AdminListing) => {
     setEditingListing(listing);
     setIsModalOpen(true);
   };
@@ -270,7 +237,7 @@ export default function AdminListingsPage() {
                         <div className="flex items-center gap-3">
                           <div className="relative h-16 w-24 flex-shrink-0 overflow-hidden rounded-md bg-paper">
                             <Image
-                              src={listing.image}
+                              src={listing.images?.[0] || '/vehicles/placeholder.svg'}
                               alt={`${listing.make} ${listing.model}`}
                               fill
                               className="object-cover"
@@ -290,10 +257,10 @@ export default function AdminListingsPage() {
                         {listing.year}
                       </td>
                       <td className="px-4 py-4 text-sm font-semibold text-ink">
-                        {listing.price.toLocaleString('fr-FR')}
+                        {(listing.priceFcfa || 0).toLocaleString('fr-FR')} FCFA
                       </td>
                       <td className="px-4 py-4 text-sm text-muted">
-                        {listing.mileage.toLocaleString('fr-FR')} km
+                        {(listing.mileageKm || 0).toLocaleString('fr-FR')} km
                       </td>
                       <td className="px-4 py-4">
                         <button
@@ -362,13 +329,13 @@ export default function AdminListingsPage() {
             if (editingListing) {
               // Update existing
               setListings(listings.map(l =>
-                l.id === editingListing.id ? { ...l, ...data } : l
+                l.id === editingListing.id ? { ...data, id: l.id } : l
               ));
             } else {
               // Add new
-              const newListing = {
+              const newListing: AdminListing = {
                 ...data,
-                id: Math.max(...listings.map(l => l.id)) + 1
+                id: Math.max(...listings.map(l => l.id), 0) + 1
               };
               setListings([...listings, newListing]);
             }
